@@ -202,3 +202,33 @@ Clara Castro Santos
 Maria Eduarda Aguiar
 
 Curso de Engenharia de Software.
+
+## Cenários Testados
+
+### Testes Unitários
+
+* GET /
+* GET /status
+* POST /mensagem
+
+### Testes de Integração
+
+* Persistência de mensagens no banco
+* Consulta do histórico
+
+### Testes de Erro
+
+* Usuário vazio
+* Mensagem vazia
+
+### Testes Mock
+
+* Simulação de API externa
+
+### Testes WebSocket
+
+* Comunicação em tempo real
+
+### Testes E2E
+
+* Fluxo completo da aplicação
