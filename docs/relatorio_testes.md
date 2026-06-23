@@ -1,74 +1,29 @@
-# Relatório dos Cenários Testados
+# Relatório de Testes
 
 ## Testes Unitários
 
-Rotas testadas:
+- Home
+- Status
+- Envio de mensagem
 
-* GET /
-* GET /status
-* POST /mensagem
+## Testes Integração
 
-Bug evitado:
+- Salvar mensagem
+- Consultar mensagem
 
-Falha nas rotas principais da aplicação.
+## Testes E2E
 
----
-
-## Testes de Integração
-
-Cenário:
-
-Envio de mensagem e recuperação do histórico.
-
-Bug evitado:
-
-Mensagem enviada mas não persistida no banco.
-
----
+- Fluxo completo
 
 ## Testes de Erro
 
-Cenários:
+- Usuário vazio
+- Mensagem vazia
 
-* Usuário vazio
-* Mensagem vazia
+## Mock
 
-Bug evitado:
+- API externa simulada
 
-Cadastro de dados inválidos.
+## WebSocket
 
----
-
-## Testes de Mock
-
-Cenário:
-
-Integração com serviço externo de moderação.
-
-Bug evitado:
-
-Dependência direta de serviços externos durante os testes.
-
----
-
-## Teste WebSocket
-
-Cenário:
-
-Envio e recebimento de mensagens.
-
-Bug evitado:
-
-Falhas na comunicação em tempo real.
-
----
-
-## Teste E2E
-
-Cenário:
-
-Fluxo completo do sistema.
-
-Bug evitado:
-
-Funcionalidades funcionando isoladamente, mas falhando quando integradas.
+- Conexão e envio de mensagem
