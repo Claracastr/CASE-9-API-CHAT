@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from fastapi import HTTPException
+from app.logger import logger
 
 from app.models import Message
 from app.database import SessionLocal
@@ -7,6 +8,7 @@ from app.database import SessionLocal
 from app.models_db import Mensagem
 
 from app.moderation import verificar_mensagem
+from app.metrics import total_mensagens
 
 
 router = APIRouter()
@@ -51,6 +53,10 @@ def enviar_mensagem(msg: Message):
             detail="Erro ao acessar API externa"
         )
 
+    logger.info(
+        f"Mensagem recebida de {msg.usuario}"
+    )
+
     nova_mensagem = Mensagem(
         usuario=msg.usuario,
         mensagem=msg.mensagem
@@ -60,11 +66,13 @@ def enviar_mensagem(msg: Message):
 
     db.commit()
 
+    import app.metrics as metrics
+    metrics.total_mensagens += 1
+
     return {
         "usuario": msg.usuario,
         "mensagem": msg.mensagem
     }
-
 
 @router.get("/mensagens")
 def listar_mensagens():
@@ -81,3 +89,16 @@ def listar_mensagens():
         }
         for m in mensagens
     ]
+@router.get("/health")
+def health():
+    return {
+        "status": "healthy",
+        "database": "online"
+    }
+@router.get("/metrics")
+def metrics_endpoint():
+    import app.metrics as metrics
+
+    return {
+        "total_mensagens": metrics.total_mensagens
+    }
